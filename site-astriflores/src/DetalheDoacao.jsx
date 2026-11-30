@@ -1,23 +1,22 @@
 import { useEffect, useState } from 'react';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
-import PopupEmail from './PopupEmail.jsx';
 import PopupQRCode from './PopupQRCode.jsx';
 import itensDoacao from './itensDoacao.js';
 import './DetalheDoacao.css';
 
 export default function DetalheDoacao({ itemId, onNavigate }) {
-  const [popupAtivo, setPopupAtivo] = useState(null);
+  const [qrAberto, setQrAberto] = useState(false);
   const item = itensDoacao.find((itemDoacao) => itemDoacao.id === Number(itemId));
 
   useEffect(() => {
-    if (!popupAtivo) return undefined;
+    if (!qrAberto) return undefined;
 
     const overflowAnterior = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const fecharComEscape = (event) => {
-      if (event.key === 'Escape') setPopupAtivo(null);
+      if (event.key === 'Escape') setQrAberto(false);
     };
 
     window.addEventListener('keydown', fecharComEscape);
@@ -25,7 +24,7 @@ export default function DetalheDoacao({ itemId, onNavigate }) {
       document.body.style.overflow = overflowAnterior;
       window.removeEventListener('keydown', fecharComEscape);
     };
-  }, [popupAtivo]);
+  }, [qrAberto]);
 
   if (!item) {
     return (
@@ -55,25 +54,11 @@ export default function DetalheDoacao({ itemId, onNavigate }) {
           <h1 id="detalhe-doacao-titulo">{item.nome}</h1>
           <p className="detalhe-doacao-descricao">{item.descricao}</p>
 
-          {item.marca && (
-            <div className="detalhe-doacao-especificacao">
-              <p>Marca:</p>
-              <ul><li>{item.marca}</li></ul>
-            </div>
-          )}
-
-          {item.material && (
-            <div className="detalhe-doacao-especificacao">
-              <p>Material:</p>
-              <ul><li>{item.material}</li></ul>
-            </div>
-          )}
-
           <p className="detalhe-doacao-valor">{item.valor}</p>
           <button
             type="button"
             className="btn gerar-qr-btn"
-            onClick={() => setPopupAtivo('email')}
+            onClick={() => setQrAberto(true)}
           >
             Gerar QR code
           </button>
@@ -81,14 +66,8 @@ export default function DetalheDoacao({ itemId, onNavigate }) {
       </main>
 
       <SiteFooter />
-      {popupAtivo === 'email' && (
-        <PopupEmail
-          onClose={() => setPopupAtivo(null)}
-          onContinue={() => setPopupAtivo('qr')}
-        />
-      )}
-      {popupAtivo === 'qr' && (
-        <PopupQRCode onClose={() => setPopupAtivo(null)} />
+      {qrAberto && (
+        <PopupQRCode onClose={() => setQrAberto(false)} />
       )}
     </div>
   );

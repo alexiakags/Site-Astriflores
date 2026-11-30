@@ -49,14 +49,6 @@
   font-weight: 700;
 }
 
-.popup-email form {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 42px;
-}
-
-.popup-email input,
 .chave-pix-copiar input {
   min-width: 0;
   height: 42px;
@@ -69,30 +61,11 @@
   font: inherit;
 }
 
-.popup-email input {
-  width: 100%;
-}
-
-.popup-email input:focus,
 .chave-pix-copiar input:focus {
   border-color: var(--green-dark);
   outline: 2px solid color-mix(in srgb, var(--green-dark) 20%, transparent);
 }
 
-.popup-avancar {
-  min-width: 96px;
-  height: 42px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 24px;
-  background: var(--green-dark);
-  color: var(--white);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.popup-avancar:hover,
 .popup-fechar:hover {
   background: var(--green-darker);
 }
@@ -172,16 +145,6 @@
   font-size: 0.75rem;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
 @media (max-width: 480px) {
   .popup-doacao {
     padding: 40px 22px 26px;
@@ -191,9 +154,5 @@
   .popup-doacao h2 {
     margin-right: 10px;
     margin-left: 10px;
-  }
-
-  .popup-email form {
-    gap: 30px;
   }
 }
