@@ -47,11 +47,11 @@ function HomePage({ onNavigate }) {
               </div>
             </div>
 
-            <div className="media-panel hero-panel" aria-label="Imagem da Astriflores">
-              <button className="play-button" type="button" aria-label="Reproduzir vídeo">
-                <i className="material-icons">play_arrow</i>
-              </button>
-            </div>
+            <div
+              className="media-panel hero-panel"
+              role="img"
+              aria-label="Fachada da Associação Astriflores"
+            />
           </div>
         </section>
 
@@ -107,11 +107,11 @@ function HomePage({ onNavigate }) {
               </article>
             </div>
 
-            <div className="media-panel history-panel" aria-label="Imagem da história da Astriflores">
-              <button className="play-button" type="button" aria-label="Reproduzir vídeo">
-                <i className="material-icons">play_arrow</i>
-              </button>
-            </div>
+            <div
+              className="media-panel history-panel"
+              role="img"
+              aria-label="Triagem de materiais recicláveis na Astriflores"
+            />
           </div>
         </section>
       </main>

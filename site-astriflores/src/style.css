@@ -227,33 +227,11 @@ h1 {
 }
 
 .hero-panel {
-  background-image: url('/assets/hero.png');
+  background-image: url('/assets/fachadaAstriflores.png');
 }
 
 .history-panel {
-  background-image: url('/assets/hero.png');
-}
-
-.play-button {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 72px;
-  height: 72px;
-  border: 0;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--white) 90%, transparent);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 3px 12px color-mix(in srgb, var(--ink) 18%, transparent);
-  cursor: pointer;
-}
-
-.play-button i {
-  font-size: 42px;
-  margin-left: 4px;
+  background-image: url('/assets/triagem.png');
 }
 
 .history-section {
@@ -419,15 +397,6 @@ h1 {
 
   .media-panel {
     min-height: 300px;
-  }
-
-  .play-button {
-    width: 64px;
-    height: 64px;
-  }
-
-  .play-button i {
-    font-size: 36px;
   }
 
   .footer-content {
